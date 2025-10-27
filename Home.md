@@ -151,8 +151,10 @@ leaks -atExit -- ./minishell
 ```
 
 ## 参考文献
-[Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)<br>
-[Index of /gnu/bash](https://ftp.gnu.org/gnu/bash/)<br>
+[Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)
+
+[Index of /gnu/bash](https://ftp.gnu.org/gnu/bash/)
+
 [Tutorial - Write a Shell in C](https://brennan.io/2015/01/16/write-a-shell-in-c/)
 
 [C言語で自作shell作ってみた(コマンド実行とリダイレクト)](https://shivashin495.hatenablog.com/entry/2021/12/03/165748)
