@@ -149,3 +149,6 @@ valgrind --leak-check=full --show-leak-kinds=all ./minishell
 # macOSの場合
 leaks -atExit -- ./minishell
 ```
+
+## 参考文献
+[https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html](Man page of BASH)
