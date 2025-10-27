@@ -151,4 +151,5 @@ leaks -atExit -- ./minishell
 ```
 
 ## 参考文献
-[https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html](Man page of BASH)
+[Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)
+[Index of /gnu/bash](https://ftp.gnu.org/gnu/bash/)
