@@ -327,7 +327,7 @@ echo test \ test2
 
 [man 2 execve](https://man7.org/linux/man-pages/man2/execve.2.html)
 
-[man 2 pipe]()https://man7.org/linux/man-pages/man2/pipe.2.html
+[man 2 pipe](https://man7.org/linux/man-pages/man2/pipe.2.html)
 
 [man 2 dup2](https://man7.org/linux/man-pages/man2/dup.2.html)
 
