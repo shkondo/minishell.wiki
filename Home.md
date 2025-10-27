@@ -1,12 +1,16 @@
 # Minishell
 
 ## 目次
+1. [モジュール構成図](#anchor1)
+1. [コーディング規約(The Norm)](#anchor2)
+1. [テストケース] (#anchor3)
+1. [参考文献] (#anchor4)
 
+<a id="anchor1"></a>
+## 1. モジュール構成図
 
-## モジュール構成図
-
-
-## コーディング規約k(The Norm)
+<a id="anchor2"></a>
+## コーディング規約(The Norm)
 ### 命名規則
 
 - 構造体: `s_`で開始
@@ -54,6 +58,7 @@
 不必要なリリンクは禁止
 コンパイルフラグ: `-Wall -Wextra -Werror` + `cc`
 
+<a id="anchor3"></a>
 ## テストケース
 ### 1. 基本コマンド実行
 ```bash
@@ -71,92 +76,239 @@ pwd
 
 ### 2. ビルトインコマンド
 ```bash
+# echo
 echo "test"
 echo -n "no newline"
+echo -n -n -n "multiple -n"
+echo $USER
+
+# cd
 cd /tmp
+cd ..
+cd
+cd -
+
+# pwd
 pwd
+
+# export
 export TEST_VAR=hello
-env | grep TEST_VAR
+export VAR1=value1 VAR2=value2
+
+# env
+env
+env | grep TEST
+
+# unset
 unset TEST_VAR
+
+# exit
 exit
+exit 42
 ```
 
 ### 3. リダイレクション
 ```bash
+# 出力リダイレクト
 echo "test" > file.txt
+ls -la > output.txt
+
+# 入力リダイレクト
 cat < file.txt
-echo "append" >> file.txt
+wc -l < file.txt
+
+# 追記
+echo "line1" > file.txt
+echo "line2" >> file.txt
+
+# ヒアドキュメント
 cat << EOF
 line1
 line2
+line3
 EOF
+
+# 複数のリダイレクト
+< infile cat > outfile
+> outfile cat < infile
 ```
 
 ### 4. パイプ
 ```bash
+# 基本
 ls -la | grep minishell
 cat file.txt | grep test | wc -l
+
+# 複数パイプ
 echo "test" | cat | cat | cat
+
+# パイプとリダイレクト
+ls | grep .c > c_files.txt
+< input.txt cat | grep test > output.txt
 ```
 
 ### 5. 環境変数展開
 ```bash
+# 基本
 echo $USER
 echo $HOME
 echo $PATH
+
+# 終了ステータス
+ls
 echo $?
-export VAR=test
-echo $VAR
+ls /nonexistent
+echo $?
+
+# 複数の変数
+echo $USER $HOME
+
+# 存在しない変数
+echo $NONEXISTENT
 ```
 
 ### 6. クォート処理
 ```bash
+# シングルクォート
 echo 'single quotes: $USER is not expanded'
+echo '$USER'
+
+# ダブルクォート
 echo "double quotes: $USER is expanded"
 echo "$USER lives in $HOME"
+
+# 混在
+echo "double '$USER' single"
+echo 'single "$USER" double'
+
+# 空のクォート
+echo '' "" '' ""
 ```
 
 ### 7. シグナル処理
 ```bash
-# プロンプトでctrl-C → 新しい行表示
-# プロンプトでctrl-D → 終了
-# プロンプトでctrl-\ → 何もしない
-# cat実行中にctrl-C → 中断
-# cat実行中にctrl-D → 終了
+# 空のプロンプトでctrl-C → 新しい行
+# 空のプロンプトでctrl-D → 終了
+# 空のプロンプトでctrl-\ → 何もしない
+
+# 入力途中でctrl-C → 新しい行
+# 入力途中でctrl-D → 何もしない
+# 入力途中でctrl-\ → 何もしない
+
+# コマンド実行中(cat)でctrl-C → 中断、新しいプロンプト
+# コマンド実行中(cat)でctrl-D → EOFとして処理
+# コマンド実行中(cat)でctrl-\ → 何もしない
 ```
 
 ### 8. エラーハンドリング
 ```bash
-/bin/notexist        # コマンドが存在しない
-cat nonexistent.txt  # ファイルが存在しない
-cd /root             # 権限エラー
+# 存在しないコマンド
+/bin/notexist
+notexist
+
+# 存在しないファイル
+cat nonexistent.txt
+< nonexistent.txt cat
+
+# 権限エラー
+cd /root
+cat /etc/shadow
+
+# 空のコマンド
+""
+''
+
+# 空白のみ
+" "
+"    "
 ```
 
 ### 9. 複雑なケース
 ```bash
-echo "test" | cat > file.txt && cat file.txt
-(ls && echo "success") || echo "failure"
-ls *.c
-export A=1 B=2 C=3
-cd .. && pwd && cd -
+# 複数のリダイレクトとパイプ
+< input.txt cat | grep test | wc -l > output.txt
+
+# 変数展開とクォート
+export VAR="hello world"
+echo "$VAR"
+echo '$VAR'
+
+# 環境変数の設定と参照
+export A=1
+export B=$A
+echo $B
+
+# パスの変更
+export PATH="/bin:/usr/bin"
+ls
+export PATH=""
+ls  # エラー
+
+# ヒアドキュメントと変数
+cat << EOF
+$USER
+$HOME
+EOF
+
+cat << 'EOF'
+$USER
+$HOME
+EOF
 ```
 
 ### 10. メモリリークチェック
 ```bash
 # Linuxの場合
-valgrind --leak-check=full --show-leak-kinds=all ./minishell
+valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./minishell
 
 # macOSの場合
 leaks -atExit -- ./minishell
+
+# 実行例
+./minishell
+> echo "test"
+> ls | cat
+> exit
 ```
 
+### 11. 協会テスト
+```bash
+# 非常に長いコマンド
+echo "a very very very long string..." (80文字以上)
+
+# 多数の引数
+echo arg1 arg2 arg3 ... arg100
+
+# 多数のパイプ
+cat | cat | cat | cat | cat | cat | cat | cat
+
+# ネストしたクォート(エラー)
+echo "test'nested"quote"
+
+# 閉じられていないクォート(エラー)
+echo "test
+echo 'test
+
+# 未実装の特殊文字(エラー)
+echo test; echo test2
+echo test \ test2
+```
+
+<a id="anchor4"></a>
 ## 参考文献
+### 公式ドキュメント
 [Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)
+
+[GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
 
 [Index of /gnu/bash](https://ftp.gnu.org/gnu/bash/)
 
+### チュートリアル
 [Tutorial - Write a Shell in C](https://brennan.io/2015/01/16/write-a-shell-in-c/)
 
+[Write Your Own Shell](https://www.cs.purdue.edu/homes/grr/SystemsProgrammingBook/Book/Chapter5-WritingYourOwnShell.pdf)
+
+### 日本語記事
 [C言語で自作shell作ってみた(コマンド実行とリダイレクト)](https://shivashin495.hatenablog.com/entry/2021/12/03/165748)
 
 [Linuxで簡単なシェルを自作してみた(1)|外部コマンドの実行](https://dampgblog.hinohikari291.com/linux-shell-implementation-externalCommands/)
@@ -165,3 +317,16 @@ leaks -atExit -- ./minishell
 [Linuxで簡単なシェルを自作してみた(2)|パス名展開と引用符削除](https://dampgblog.hinohikari291.com/linux-Shell-Implementation-PathnameExpansion/)
 
 [自作bash shellを作っていくう🐚](https://zenn.dev/rt3mis10/articles/6d174909ad8c80)
+
+### システムコール・API
+[man 3 readline](https://man7.org/linux/man-pages/man3/readline.3.html)
+
+[man 2 fork](https://man7.org/linux/man-pages/man2/fork.2.html)
+
+[man 2 execve](https://man7.org/linux/man-pages/man2/execve.2.html)
+
+[man 2 pipe]()https://man7.org/linux/man-pages/man2/pipe.2.html
+
+[man 2 dup2](https://man7.org/linux/man-pages/man2/dup.2.html)
+
+[man 7 signal](https://man7.org/linux/man-pages/man7/signal.7.html)
