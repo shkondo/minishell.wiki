@@ -10,7 +10,7 @@
 ## 1. モジュール構成図
 
 <a id="anchor2"></a>
-## コーディング規約(The Norm)
+## 2. コーディング規約(The Norm)
 ### 命名規則
 
 - 構造体: `s_`で開始
@@ -59,7 +59,7 @@
 コンパイルフラグ: `-Wall -Wextra -Werror` + `cc`
 
 <a id="anchor3"></a>
-## テストケース
+## 3. テストケース
 ### 1. 基本コマンド実行
 ```bash
 # 絶対パス
@@ -295,7 +295,7 @@ echo test \ test2
 ```
 
 <a id="anchor4"></a>
-## 参考文献
+## 4. 参考文献
 ### 公式ドキュメント
 [Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)
 
