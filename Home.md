@@ -1,4 +1,4 @@
-# Minishell
+# Minishell Project Document
 
 ## 目次
 1. [モジュール構成図](#anchor1)
