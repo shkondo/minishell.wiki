@@ -273,7 +273,7 @@ leaks -atExit -- ./minishell
 > exit
 ```
 
-### 11. 協会テスト
+### 11. 境界テスト
 ```bash
 # 非常に長いコマンド
 echo "a very very very long string..." (80文字以上)
