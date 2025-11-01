@@ -9,7 +9,7 @@
 <a id="anchor1"></a>
 ## 1. モジュール構成図
 
-![モジュール構成図](module_diagram.drawio.png)
+![モジュール構成図](img/module_diagram.drawio.png)
 
 <a id="anchor2"></a>
 ## 2. コーディング規約(The Norm)
