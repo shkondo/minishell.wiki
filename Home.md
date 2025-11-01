@@ -2,15 +2,23 @@
 
 ## 目次
 1. [モジュール構成図](#anchor1)
-1. [コーディング規約(The Norm)](#anchor2)
-1. [テストケース](#anchor3)
-1. [参考文献](#anchor4)
+1. [主要データフロー図](#anchor2)
+1. [コーディング規約(The Norm)](#anchor3)
+1. [テストケース](#anchor4)
+1. [参考文献](#anchor5)
 
 <a id="anchor1"></a>
 ## 1. モジュール構成図
 
+![モジュール構成図](img/module_diagram.drawio.png)
+
 <a id="anchor2"></a>
-## 2. コーディング規約(The Norm)
+## 2. 主要データフロー図
+
+![主要データフロー図](img/dataflow_diagram.drawio.png)
+
+<a id="anchor3"></a>
+## 3. コーディング規約(The Norm)
 ### 命名規則
 | 種類 | プレフィックス | 例 |
 | ---- | ---- | ---- |
@@ -60,8 +68,9 @@
 不必要なリリンクは禁止
 コンパイルフラグ: `-Wall -Wextra -Werror` + `cc`
 
-<a id="anchor3"></a>
-## 3. テストケース
+<a id="anchor4"></a>
+## 4. テストケース
+
 ### 1. 基本コマンド実行
 ```bash
 # 絶対パス
@@ -296,8 +305,9 @@ echo test; echo test2
 echo test \ test2
 ```
 
-<a id="anchor4"></a>
-## 4. 参考文献
+<a id="anchor5"></a>
+## 5. 参考文献
+
 ### 公式ドキュメント
 [Man page of BASH](https://linuxjm.sourceforge.io/html/GNU_bash/man1/bash.1.html)
 
